@@ -1,3 +1,5 @@
+import FavoriteButton from './FavoriteButton';
+
 function WorkoutItem({ workout }) {
   return (
     <div className="workout-item">
@@ -13,6 +15,7 @@ function WorkoutItem({ workout }) {
         <div className="workout-item__actions">
           <button className="btn btn-secondary">✏️ Редагувати</button>
           <button className="btn btn-danger">🗑️ Видалити</button>
+          <FavoriteButton />
         </div>
       </div>
     </div>
