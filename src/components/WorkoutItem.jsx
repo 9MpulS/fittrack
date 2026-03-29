@@ -1,16 +1,24 @@
 import FavoriteButton from './FavoriteButton';
 
+const CATEGORY_EMOJI = {
+  'Груди': '🏋️', 'Ноги': '🦵', 'Спина': '🔙',
+  'Плечі': '💪', 'Руки': '🤜', 'Прес': '🔥', 'Кардіо': '🏃',
+};
+
 function WorkoutItem({ workout, liked, onToggleLike, onDelete }) {
+  const emoji = CATEGORY_EMOJI[workout.category] || '🏋️';
   return (
     <div className="workout-item">
-      <div className="workout-item__image"><span>💪</span></div>
+      <div className="workout-item__image">
+        {workout.image ? <img src={workout.image} alt={workout.name} /> : <span>{emoji}</span>}
+      </div>
       <div className="workout-item__body">
         <div className="workout-item__category">{workout.category}</div>
         <div className="workout-item__name">{workout.name}</div>
         <div className="workout-item__stats">
           <span className="workout-item__stat">🔄 <strong>{workout.sets}</strong> підходи</span>
           <span className="workout-item__stat">🔢 <strong>{workout.reps}</strong> повторень</span>
-          <span className="workout-item__stat">⚖️ <strong>{workout.weight}</strong> кг</span>
+          {workout.weight > 0 && <span className="workout-item__stat">⚖️ <strong>{workout.weight}</strong> кг</span>}
         </div>
         <div className="workout-item__actions">
           <button className="btn btn-secondary">✏️ Редагувати</button>
