@@ -1,7 +1,7 @@
 import WorkoutList from './WorkoutList';
 import WorkoutAdderMenu from './WorkoutAdderMenu';
 
-function Main({ workouts, likedWorkouts, filter, onAddWorkout, onToggleLike, onDelete }) {
+function Main({ workouts, likedWorkouts, filter, onAddWorkout, onToggleLike, onDelete, onEdit, editingWorkout, onCancelEdit }) {
   return (
     <main className="main">
       <div className="hero">
@@ -9,8 +9,8 @@ function Main({ workouts, likedWorkouts, filter, onAddWorkout, onToggleLike, onD
         <p className="hero__subtitle">Відстежуй тренування та досягай нових вершин щодня</p>
       </div>
       <div className="workout-container">
-        <WorkoutAdderMenu onAddWorkout={onAddWorkout} />
-        <WorkoutList workouts={workouts} likedWorkouts={likedWorkouts} filter={filter} onToggleLike={onToggleLike} onDelete={onDelete} />
+        <WorkoutAdderMenu onAddWorkout={onAddWorkout} editingWorkout={editingWorkout} onCancelEdit={onCancelEdit} />
+        <WorkoutList workouts={workouts} likedWorkouts={likedWorkouts} filter={filter} onToggleLike={onToggleLike} onDelete={onDelete} onEdit={onEdit} />
       </div>
     </main>
   );

@@ -1,10 +1,7 @@
 import WorkoutItem from './WorkoutItem';
 
-function WorkoutList({ workouts, likedWorkouts, filter, onToggleLike, onDelete }) {
-  const displayed = filter === 'liked'
-    ? workouts.filter(w => likedWorkouts.has(w.id))
-    : workouts;
-
+function WorkoutList({ workouts, likedWorkouts, filter, onToggleLike, onDelete, onEdit }) {
+  const displayed = filter === 'liked' ? workouts.filter(w => likedWorkouts.has(w.id)) : workouts;
   if (displayed.length === 0) {
     return (
       <div className="workout-list__empty">
@@ -13,17 +10,10 @@ function WorkoutList({ workouts, likedWorkouts, filter, onToggleLike, onDelete }
       </div>
     );
   }
-
   return (
     <div className="workout-list">
       {displayed.map(workout => (
-        <WorkoutItem
-          key={workout.id}
-          workout={workout}
-          liked={likedWorkouts.has(workout.id)}
-          onToggleLike={onToggleLike}
-          onDelete={onDelete}
-        />
+        <WorkoutItem key={workout.id} workout={workout} liked={likedWorkouts.has(workout.id)} onToggleLike={onToggleLike} onDelete={onDelete} onEdit={onEdit} />
       ))}
     </div>
   );

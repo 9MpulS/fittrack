@@ -5,7 +5,7 @@ const CATEGORY_EMOJI = {
   'Плечі': '💪', 'Руки': '🤜', 'Прес': '🔥', 'Кардіо': '🏃',
 };
 
-function WorkoutItem({ workout, liked, onToggleLike, onDelete }) {
+function WorkoutItem({ workout, liked, onToggleLike, onDelete, onEdit }) {
   const emoji = CATEGORY_EMOJI[workout.category] || '🏋️';
   return (
     <div className="workout-item">
@@ -21,7 +21,7 @@ function WorkoutItem({ workout, liked, onToggleLike, onDelete }) {
           {workout.weight > 0 && <span className="workout-item__stat">⚖️ <strong>{workout.weight}</strong> кг</span>}
         </div>
         <div className="workout-item__actions">
-          <button className="btn btn-secondary">✏️ Редагувати</button>
+          <button className="btn btn-secondary" onClick={() => onEdit(workout)}>✏️ Редагувати</button>
           <button className="btn btn-danger" onClick={() => onDelete(workout.id)}>🗑️ Видалити</button>
           <FavoriteButton liked={liked} onToggle={() => onToggleLike(workout.id)} />
         </div>
