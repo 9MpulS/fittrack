@@ -1,7 +1,7 @@
 import WorkoutList from './WorkoutList';
 import WorkoutAdderMenu from './WorkoutAdderMenu';
 
-function Main() {
+function Main({ workouts }) {
   return (
     <main className="main">
       <div className="hero">
@@ -10,7 +10,7 @@ function Main() {
       </div>
       <div className="workout-container">
         <WorkoutAdderMenu />
-        <WorkoutList />
+        <WorkoutList workouts={workouts} />
       </div>
     </main>
   );
