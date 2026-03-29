@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import Main from './components/Main';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import Workouts from './pages/Workouts';
 import Stats from './pages/Stats';
+import About from './pages/About';
 import { initialWorkouts } from './data/workouts';
 
 function App() {
-  const [page, setPage] = useState('workouts');
   const [workouts, setWorkouts] = useState(() => {
     const saved = localStorage.getItem('fittrack_workouts');
     return saved ? JSON.parse(saved) : initialWorkouts;
@@ -35,17 +37,19 @@ function App() {
     setLikedWorkouts(prev => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); return next; });
   };
 
-  const toggleFilter = () => setFilter(prev => prev === 'all' ? 'liked' : 'all');
-
   return (
-    <div>
-      <Header filter={filter} onFilterToggle={toggleFilter} page={page} onNavigate={setPage} />
-      {page === 'stats'
-        ? <Stats workouts={workouts} />
-        : <Main workouts={workouts} likedWorkouts={likedWorkouts} filter={filter} onAddWorkout={addWorkout} onToggleLike={toggleLike} onDelete={deleteWorkout} onEdit={setEditingWorkout} editingWorkout={editingWorkout} onCancelEdit={() => setEditingWorkout(null)} />
-      }
+    <BrowserRouter>
+      <Header filter={filter} onFilterToggle={() => setFilter(p => p === 'all' ? 'liked' : 'all')} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/workouts" element={
+          <Workouts workouts={workouts} likedWorkouts={likedWorkouts} filter={filter} onAddWorkout={addWorkout} onToggleLike={toggleLike} onDelete={deleteWorkout} onEdit={setEditingWorkout} editingWorkout={editingWorkout} onCancelEdit={() => setEditingWorkout(null)} />
+        } />
+        <Route path="/stats" element={<Stats workouts={workouts} />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
       <Footer />
-    </div>
+    </BrowserRouter>
   );
 }
 export default App;
