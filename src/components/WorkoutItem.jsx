@@ -1,6 +1,6 @@
 import FavoriteButton from './FavoriteButton';
 
-function WorkoutItem({ workout }) {
+function WorkoutItem({ workout, liked, onToggleLike, onDelete }) {
   return (
     <div className="workout-item">
       <div className="workout-item__image"><span>💪</span></div>
@@ -14,8 +14,8 @@ function WorkoutItem({ workout }) {
         </div>
         <div className="workout-item__actions">
           <button className="btn btn-secondary">✏️ Редагувати</button>
-          <button className="btn btn-danger">🗑️ Видалити</button>
-          <FavoriteButton />
+          <button className="btn btn-danger" onClick={() => onDelete(workout.id)}>🗑️ Видалити</button>
+          <FavoriteButton liked={liked} onToggle={() => onToggleLike(workout.id)} />
         </div>
       </div>
     </div>

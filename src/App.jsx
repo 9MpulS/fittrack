@@ -10,11 +10,34 @@ const initialWorkouts = [
 
 function App() {
   const [workouts, setWorkouts] = useState(initialWorkouts);
+  const [likedWorkouts, setLikedWorkouts] = useState(new Set());
+  const [filter, setFilter] = useState('all');
+
+  const toggleLike = (id) => {
+    setLikedWorkouts(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  const deleteWorkout = (id) => {
+    setWorkouts(prev => prev.filter(w => w.id !== id));
+    setLikedWorkouts(prev => { const next = new Set(prev); next.delete(id); return next; });
+  };
+
+  const toggleFilter = () => setFilter(prev => prev === 'all' ? 'liked' : 'all');
 
   return (
     <div>
-      <Header />
-      <Main workouts={workouts} />
+      <Header filter={filter} onFilterToggle={toggleFilter} />
+      <Main
+        workouts={workouts}
+        likedWorkouts={likedWorkouts}
+        filter={filter}
+        onToggleLike={toggleLike}
+        onDelete={deleteWorkout}
+      />
       <Footer />
     </div>
   );
