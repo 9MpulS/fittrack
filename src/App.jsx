@@ -1,13 +1,29 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Main from './components/Main';
 import Footer from './components/Footer';
 import { initialWorkouts } from './data/workouts';
 
 function App() {
-  const [workouts, setWorkouts] = useState(initialWorkouts);
-  const [likedWorkouts, setLikedWorkouts] = useState(new Set());
+  const [workouts, setWorkouts] = useState(() => {
+    const saved = localStorage.getItem('fittrack_workouts');
+    return saved ? JSON.parse(saved) : initialWorkouts;
+  });
+
+  const [likedWorkouts, setLikedWorkouts] = useState(() => {
+    const saved = localStorage.getItem('fittrack_liked');
+    return saved ? new Set(JSON.parse(saved)) : new Set();
+  });
+
   const [filter, setFilter] = useState('all');
+
+  useEffect(() => {
+    localStorage.setItem('fittrack_workouts', JSON.stringify(workouts));
+  }, [workouts]);
+
+  useEffect(() => {
+    localStorage.setItem('fittrack_liked', JSON.stringify([...likedWorkouts]));
+  }, [likedWorkouts]);
 
   const addWorkout = (workout) => setWorkouts(prev => [...prev, workout]);
 
