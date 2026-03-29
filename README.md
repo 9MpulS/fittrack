@@ -1,16 +1,31 @@
-# React + Vite
+# FitTrack 💪
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Застосунок для відстеження тренувального прогресу.
 
-Currently, two official plugins are available:
+## Гілки (по одній на кожну лабораторну)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Гілка    | Що додано                                                    |
+|----------|--------------------------------------------------------------|
+| `lab_1`  | Базова структура компонентів, статичні дані                  |
+| `lab_2`  | Передача даних через props                                   |
+| `lab_3`  | `useState` для FavoriteButton, стан в App                    |
+| `lab_4`  | Глобальний стан, controlled FavoriteButton, фільтр           |
+| `lab_5`  | Контрольована форма, валідація, категорії, завантаження фото |
+| `lab_6`  | `localStorage`, `useEffect`, живий годинник у Footer         |
+| `lab_7`  | Сторінка статистики, завдання дня, редагування               |
+| `lab_8`  | React Router — маршрути /, /workouts, /stats, /about         |
 
-## React Compiler
+## Запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Стек
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19
+- Vite
+- React Router DOM
+- localStorage
+- CSS Variables (без UI-бібліотек)
